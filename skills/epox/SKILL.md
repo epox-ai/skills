@@ -1,6 +1,6 @@
 ---
 name: epox
-description: Work with an Epox workspace through the Epox MCP server: connect it, read the product catalogue, credits, Studio sessions, automations and generated images, and route to the job skills (epox-generate, epox-ads, epox-films, epox-sessions, epox-automations, epox-flows, epox-catalog). Use when the user mentions Epox, asks what their Epox workspace has, or asks to connect or install the Epox MCP.
+description: Work with an Epox workspace through the Epox MCP server — connect it, read the product catalogue, credits, Studio sessions, automations and generated images, and route to the job skills (epox-generate, epox-ads, epox-films, epox-sessions, epox-automations, epox-flows, epox-catalog). Use when the user mentions Epox, asks what their Epox workspace has, or asks to connect or install the Epox MCP.
 ---
 
 # Epox
