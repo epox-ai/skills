@@ -1,0 +1,21 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Start here",
+      "description": "Connect the Epox MCP server and read a workspace.",
+      "skills": ["epox"]
+    },
+    {
+      "title": "Product visuals",
+      "description": "Product photos, ads and films for an ecommerce catalog, every spend priced first.",
+      "skills": ["epox-generate", "epox-ads", "epox-films"]
+    },
+    {
+      "title": "Workspace",
+      "description": "Catalog, Studio sessions, flows and automations.",
+      "skills": ["epox-catalog", "epox-sessions", "epox-flows", "epox-automations"]
+    }
+  ]
+}

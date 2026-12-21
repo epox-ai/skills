@@ -1,0 +1,13 @@
+{
+  "name": "epox",
+  "owner": { "name": "Epox", "url": "https://epox.ai" },
+  "metadata": { "description": "The Epox plugin for Claude Code." },
+  "plugins": [
+    {
+      "name": "epox",
+      "source": "./",
+      "description": "Connects the Epox MCP server and adds skills for product images, ads, Studio sessions and automations.",
+      "version": "1.0.0"
+    }
+  ]
+}
