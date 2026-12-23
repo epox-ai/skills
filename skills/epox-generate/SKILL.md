@@ -81,7 +81,7 @@ about or priced both ways first — never started on a guess.
    charge to `creditsEstimate`. A variation id must be one the workspace owns; the dry run refuses a
    foreign one before it issues a token.
 9. **Touch up finished images.** `epox_run_studio_tool` runs one Studio edit tool (`ai_edit` with a
-   `prompt`, `upscale`, `reframe`, `resize`, `adjust`,
+   `prompt`, `reframe`, `resize`, `adjust`,
    `variation`) on up to 20 generated image ids at once, as Apply does in the Studio; each result is a
    new asset in the source's session and the original is kept. It spends credits: `dryRun: true`,
    show the `confirmSummary`, then repeat with the `confirmToken` and an `idempotencyKey`. It takes
@@ -101,3 +101,12 @@ elevationDeg }`): it shows an image from another side or height, priced and conf
    Expand is a tool of its own too, `epox_expand_image` (`imageIds`, `config { aspectRatio, anchorX, anchorY }`): it
    grows the same scene into a wider or taller frame, keeping the image at the side `anchorX` / `anchorY` name (centre
    when left out). When the user named no frame or no placement, leave them out: the dry run returns `needs`, so ask.
+   The Studio's Crop tool is `epox_crop_image` (`imageIds`, `config { x, y, width, height }` as fractions
+   of the image, optional `aspectRatio`): free, confirmed the same way. When the user did not give the exact
+   box, leave it out: the dry run returns `needs` and no `confirmToken`, so ask which part to keep.
+   A sharper, larger image is `epox_sharpen_image` (`imageIds`, `config { size: "2K" | "4K" }`): one AI re-render at 2K,
+   or 4K for print (it costs more); an image already at that size is refused. When the user named no size, leave
+   `size` out: the dry run returns `needs`, so ask. `epox_upscale_image` is for a photo the user sent or a product photo.
+   Changing or removing one spot of an image is `epox_inpaint_image` (one image id, `config { prompt }`): the rest is
+   kept. The user paints the spot in the Epox app, never you: leave `maskId` out; the dry run returns `needs` and no
+   `confirmToken`, so send them to the app. A change to the whole picture or product is `ai_edit` instead.

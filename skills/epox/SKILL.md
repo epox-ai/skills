@@ -10,7 +10,7 @@ Epox turns a merchant's product photos into studio and lifestyle images. Its MCP
 `epox_*` tools. The job skills (`epox-generate`, `epox-ads`, `epox-films`, `epox-sessions`, `epox-automations`, `epox-flows`)
 assume this one: connect and read first.
 
-## 1. Make sure the server is connected
+## 1. Installation: connect the MCP server
 
 Check whether `epox_*` tools are available (for example `epox_workspace_summary`). If they are,
 skip to section 2.
@@ -70,7 +70,7 @@ confirm.
 Never ask the user to paste a key into the conversation, and never write one into a file the user
 did not ask you to edit.
 
-## 2. Read before you write
+## 2. Usage: read before you write
 
 | Need                             | Tool                                                                                                     |
 | -------------------------------- | -------------------------------------------------------------------------------------------------------- |
@@ -106,8 +106,8 @@ did not ask you to edit.
 | The user wants to…                                           | Skill              |
 | ------------------------------------------------------------ | ------------------ |
 | Product photos: packshots, lifestyle scenes, a pack, a batch | `epox-generate`    |
-| An ad from an idea: storyboard, frames, clips, final cut     | `epox-ads`         |
-| A film or story ad with a cast, a director and revisions     | `epox-films`       |
+| A short ad from an idea: storyboard, frames, clips, a cut    | `epox-ads`         |
+| A film: story, cast, director, music, captions, 1080p master | `epox-films`       |
 | Find, rename, pin, hide or delete Studio sessions            | `epox-sessions`    |
 | Generate automatically when products arrive, or run a recipe | `epox-automations` |
 | Wire a multi-step graph (generate, edit, video) and run it   | `epox-flows`       |

@@ -47,11 +47,12 @@ Other clients: [Connecting an MCP client](https://docs.epox.ai/docs/developers/m
 | [`epox`](skills/epox/SKILL.md)                         | Connect the Epox MCP server, read a workspace, route to the job skills               |
 | [`epox-generate`](skills/epox-generate/SKILL.md)       | Product photos: looks, packs, one look across many products — priced before spending |
 | [`epox-ads`](skills/epox-ads/SKILL.md)                 | An ad from an idea: plan, frames, clips, final cut, in one session                   |
-| [`epox-films`](skills/epox-films/SKILL.md)             | A film or story ad: director, cast, chained shots, frames reviewed, cut — priced     |
+| [`epox-films`](skills/epox-films/SKILL.md)             | A film, reel or product video, or a video remade: picked, checked, priced            |
 | [`epox-sessions`](skills/epox-sessions/SKILL.md)       | Studio sessions: list, read, create, rename, pin, hide, delete                       |
 | [`epox-automations`](skills/epox-automations/SKILL.md) | Automations: create, edit, run, pause, cancel, delete — scheduled spend confirmed    |
 | [`epox-flows`](skills/epox-flows/SKILL.md)             | Flow canvases: build the node graph, run, activate, delete — every spend confirmed   |
 
 **Kept in step with the server.** `apps/epox-platform/__tests__/lib/mcp-skills-coverage.test.ts` fails when
 an `epox_*` tool is registered that no skill names, or a skill names a tool the server no longer has,
-and checks that every folder here is a skill the plugin manifest can load.
+and checks that every folder here is a skill the plugin manifest can load. `mcp-docs-coverage.test.ts` beside it does
+the same for the developer guides (`packages/docs/content/developers`).

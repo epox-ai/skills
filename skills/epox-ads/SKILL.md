@@ -28,11 +28,12 @@ Besides product looks, the write tools can build an ad from a brief, with no pro
 | Read a price tag or care label         | `epox_extract_product_details` (one image; free, rate limited; unread = null)        |
 | Show finished assets in chat           | `epox_show_assets` (up to 6; image previews inline, videos as links)                 |
 | Animate frames into clips              | `epox_start_videos` (up to 12, may spend credits) or `epox_start_video`              |
+| Judge a finished clip                  | `epox_analyze_video` (timeline, scores, timestamped flags, `usable`; free)           |
 | Wait for any of the above              | `epox_wait_jobs` (read-only)                                                         |
 | Join 1 to 12 clips into one video      | `epox_combine_videos` (free; one clip trims it)                                      |
 | Read the run back                      | `epox_list_assets` with `flowId`                                                     |
 | Clean up a frame (cut out the subject) | `epox_remove_background` (may spend credits; `quality: "fast"` is the lighter model) |
-| Prepare a print or large asset         | `epox_upscale_image` (may spend credits; `scale` 2 or 4)                             |
+| Prepare a print or large asset         | `epox_sharpen_image` (may spend credits; `config { size: "2K" or "4K" }`)            |
 
 **One photo, one product.** Any image you want to feature or build on that isn't already a photo of
 an existing product gets its own product first (`epox_create_product` with the URL in `imageUrls`).
@@ -63,30 +64,42 @@ Never upload it to an unrelated product to get an id.
    `pollAfterSeconds` between calls). **Never shell-sleep.** The `assetIds` are the frames. Don't go
    on until you've seen them complete.
 7. **Check each frame before animating it.** Call `epox_check_asset` on every frame. Regenerate any
-   with `usable: false`, since animating a flawed frame costs far more. It judges images only; there
-   is no video analysis.
+   with `usable: false`, since animating a flawed frame costs far more. It judges images only; clips
+   are judged in step 9.
 8. **Animate the frames** with `epox_start_videos` (dry-run it first): one item per frame, with the `flowId`,
    `sourceImageId` set to the frame's asset id and a motion `prompt`. Use one `aspectRatio` and
    `model` throughout. Plans cap how many videos render at once: items past the cap come back
    `not_started`, so wait for running clips, then start those again.
-9. **Wait for the clips** with `epox_wait_jobs` until `allTerminal` is true.
+9. **Wait for the clips** with `epox_wait_jobs` until `allTerminal` is true, then **judge each clip**
+   with `epox_analyze_video` before the cut: read its `verdict`, its scores and the timestamped
+   `flags` (morph, vanish, ghosting, jerky). Re-take a clip with `usable: false` once or twice with
+   a simpler motion prompt, then keep the best take; trim a late flaw away in step 10 instead of
+   paying for another take. `usable: null` means it was not judged: watch it yourself.
 10. **Cut** with `epox_combine_videos` (with the `flowId`), clip asset ids in playback order (trim with
     `startSeconds`/`endSeconds` if needed). Wait for its `jobId`; the final ad is the returned `assetId`.
 11. **List the run** with `epox_list_assets` and the `flowId` to read every frame, clip and the cut back.
 
 **Edit an existing image.** To clean up a frame, call `epox_remove_background`; to prepare a print
-asset, call `epox_upscale_image`. Each takes an `imageId` (a generated asset id or a product photo
-id) that lives in the workspace's own storage: a photo synced from a store is refused with
+asset, call `epox_sharpen_image` with `imageIds` and `config { size: "2K" }` or `"4K"` (finished images), or
+`epox_upscale_image` for a product photo. `epox_remove_background` takes an `imageId` (a generated asset id or a
+product photo id) and `epox_upscale_image` a product photo's; the image must be one that lives in the workspace's own storage: a photo synced from a store is refused with
 `-32602`. Run it with `dryRun: true` first (it returns `creditsEstimate`, `allowed`, `blockedReason` and a
-`confirmToken`), then repeat with the token. It returns `{ jobId, model, creditsCharged, replayed }`;
+`confirmToken`), then repeat with the token. They return `{ jobId, model, creditsCharged, replayed }` (`epox_sharpen_image`: `jobIds`);
 wait with `epox_wait_jobs` and read `assetIds`. The result is a **new** asset and the original is
 kept.
 
 **Always pass a fresh `idempotencyKey`** on `epox_generate_image(s)`, `epox_start_video(s)`,
-`epox_remove_background`, `epox_upscale_image` and `epox_combine_videos`, and reuse it only to retry that same call (you get the first jobs back with
+`epox_remove_background`, `epox_sharpen_image`, `epox_upscale_image` and `epox_combine_videos`, and reuse it only to retry that same call (you get the first jobs back with
 `replayed: true`, nothing billed twice; a batch key is applied per item). Generate exactly the
 frames and clips that were asked for: every one costs credits. Use `epox_get_asset` with
 `includeDownloadUrl: true` to hand over the final file.
 
-Not available: audio, voice-over, music or captions, video analysis, filing into collection flows,
-and a `flowId` on the image-edit tools. Say so rather than attempting a workaround.
+**When the ad is really a film.** A story with the same people across shots, a director who
+revises on feedback, a music bed, captions, an end card with the logo or a 1080p master is a film:
+use the `epox-films` skill (`epox_create_film` and the tools after it). For one 45-second story
+reel from a single line, `epox_start_video` takes `storyIdea` or a `storyTemplate` id
+(`epox_list_templates` with `type: "film"`); it defaults to the one model that makes story reels.
+
+Not available in this pipeline: a music bed, captions and an end card (those are in films),
+voice-over, filing into collection flows, and a `flowId` on the image-edit tools. Say so rather
+than attempting a workaround.

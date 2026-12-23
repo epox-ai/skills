@@ -9,7 +9,7 @@ Shopify or WooCommerce. This repo holds everything an agent needs to work with i
   (dynamic client registration, PKCE; scopes `mcp:read`, `mcp:generate`) or a workspace API key as a Bearer token.
   Registry name `ai.epox/mcp`.
 - **Docs MCP server (answer questions, no sign-in):** `https://docs.epox.ai/mcp` — `search_docs`, `get_doc`, `list_docs`.
-- **CLI:** `npx @epox/cli --help` (sources in [github.com/epox-ai/cli](https://github.com/epox-ai/cli)).
+- **CLI:** `npx @epox-ai/cli --help` (sources in [github.com/epox-ai/cli](https://github.com/epox-ai/cli)).
 - **Discovery:** [llms.txt](https://www.epox.ai/llms.txt) · [OpenAPI](https://www.epox.ai/openapi.json) ·
   [auth.md](https://www.epox.ai/auth.md) · [server card](https://www.epox.ai/.well-known/mcp/server-card.json).
 
