@@ -11,26 +11,28 @@ Needs the Epox MCP server connected with generation allowed (the `epox` skill co
 
 A film is made in the Epox Films studio, through the Epox MCP tools; the merchant sees and edits the same film in the app. The director (Epoxy) writes the script from one line. It carries full rules for one kind of product, a floor piece (a rug); for anything else it writes from the brief, so the brief and your reading of the script matter more. Your job is the order, the user's approvals and the checks. Everything that spends credits is priced first (dryRun: true → show the confirmSummary → the same call with its confirmToken); a token is bound to the film's version, so price again after any edit. Tell the user prices and balances in credits only, never in dollars: the creditsPerUsd each dry run returns is for your own math when the user sets a dollar budget. Every film read returns `next`: the call to make now. To continue a film, find it with epox_list_films and follow its `next`; never start a second one.
 
-| Step                                                        | Tool                                                                                              |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Find the product, set its real size                         | `epox_list_products`, `epox_get_product`, `epox_update_product` (`size`)                          |
-| Find the logo, a cast                                       | `epox_list_assets`, `epox_list_characters`, `epox_add_reference_image`                            |
-| Pick a model; know the balance                              | `epox_list_models`, `epox_recommend_model`, `epox_workspace_usage`                                |
-| Story templates (ready-made reels)                          | `epox_list_templates` (`type: "film"`)                                                            |
-| Start the film, or find one to continue                     | `epox_create_film` (`writeScript: true` skips the concepts), `epox_list_films`                    |
-| Concepts to pick, then the script                           | `epox_direct_film` (`concepts: true`, then `conceptId`)                                           |
-| Start from a video, change what is in it                    | `epox_remake_video` (`prepare_upload` + `upload`, `start`, `change`, `regenerate`, `undo_change`) |
-| Change shots in words                                       | `epox_direct_film` (`message`; undo with `undoTurnId`)                                            |
-| Durations, captions, approvals, takes, order                | `epox_edit_shots`                                                                                 |
-| Settings, cast, sets, elements, end card, plate             | `epox_update_film`                                                                                |
-| Price, then render frames, clips or HD; the cut             | `epox_run_film_stage` (`dryRun: true`, then `confirmToken`)                                       |
-| Music under the film: none, generated or the merchant’s own | `epox_film_soundtrack` (`suggest`, `generate`, `prepare_upload` + `upload`, `none`)               |
-| Wait, look, check                                           | `epox_wait_jobs`, `epox_show_assets`, `epox_check_asset`, `epox_get_asset`                        |
-| Watch a finished clip (timeline, motion, timestamped flags) | `epox_analyze_video` (free; answers clip.check when cached)                                       |
-| Read the film, its checks and what is next                  | `epox_get_film`                                                                                   |
-| One clip or one reel with no film                           | `epox_start_video` (`storyIdea` or `storyTemplate` for a reel)                                    |
+| Step                                                                  | Tool                                                                                              |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Find the product, set its real size                                   | `epox_list_products`, `epox_get_product`, `epox_update_product` (`size`)                          |
+| Find the logo, a cast                                                 | `epox_list_assets`, `epox_list_characters`, `epox_add_reference_image`                            |
+| Pick a model; know the balance                                        | `epox_list_models`, `epox_recommend_model`, `epox_workspace_usage`                                |
+| Story templates (ready-made reels)                                    | `epox_list_templates` (`type: "film"`)                                                            |
+| Start the film, or find one to continue                               | `epox_create_film` (`writeScript: true` skips the concepts), `epox_list_films`                    |
+| Concepts to pick, then the script                                     | `epox_direct_film` (`concepts: true`, then `conceptId`)                                           |
+| Start from a video, change what is in it                              | `epox_remake_video` (`prepare_upload` + `upload`, `start`, `change`, `regenerate`, `undo_change`) |
+| Change shots in words                                                 | `epox_direct_film` (`message`; undo with `undoTurnId`)                                            |
+| Durations, the part of a clip used, captions, approvals, takes, order | `epox_edit_shots`                                                                                 |
+| Settings, cast, sets, elements, end card, plate                       | `epox_update_film`                                                                                |
+| Price, then render frames, clips or HD; the cut                       | `epox_run_film_stage` (`dryRun: true`, then `confirmToken`)                                       |
+| Music under the film: none, generated or the merchant’s own           | `epox_film_soundtrack` (`suggest`, `generate`, `prepare_upload` + `upload`, `none`)               |
+| Wait, look, check                                                     | `epox_wait_jobs`, `epox_show_assets`, `epox_check_asset`, `epox_get_asset`                        |
+| Watch a finished clip (timeline, motion, timestamped flags)           | `epox_analyze_video` (free; answers clip.check when cached)                                       |
+| Read the film, its checks and what is next                            | `epox_get_film`                                                                                   |
+| One clip or one reel with no film                                     | `epox_start_video` (`storyIdea` or `storyTemplate` for a reel)                                    |
 
 ## First: which film
+
+Asked only for "a video" of a product? Ask first: one quick clip (epox_start_video), or a short ad film with a story and an ending (epox_create_film)? A length, a shape or a style ("story size", "Scandinavian") does not answer it.
 
 | They want                                                                                      | Make                                                                         |
 | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
@@ -64,7 +66,7 @@ Ask only what the request does not already answer, in one message:
 6. **The master plate, shown and approved.** Price and start stage "frames" (epox_run_film_stage), then epox_wait_jobs. A locked film renders one master plate first: show it with epox_show_assets (plate.assetId) next to the product’s own photos (epox_show_assets productId) and approve it only when the user does and its colours, pattern and proportions match (epox_update_film approvePlate: true; resetPlate: true to render another). A free-camera film has no plate: go to the keyframes.
 7. **Keyframes, each checked.** Price and start "frames" again: on a locked film every frame is an edit of the approved plate. Read each frame.check first (makesSense false names what looks wrong, and the fix), look at each frame full size (epox_show_assets), and check any still unjudged (notJudgedYet) in ONE epox_check_asset call (assetIds), then approve each good one (epox_edit_shots frameApproved: true); clips are priced only once every selected frame is approved. The opening reveal shot (shot.reveal) renders from the product kind’s reveal words, not its framePrompt. Re-take only a bad frame (shotIds, priced again). Never animate a frame nobody looked at.
 8. **The music, before the clips.** Ask: no music, music made for it, or their own track. Made: epox_film_soundtrack "suggest" for the line, then "generate" (priced; if not available here, offer their own). Own: "prepare_upload", PUT the file, "upload". Set it before the clips: they then render silent.
-9. **Clips, each checked.** Price and start stage "clips". One start covers what the plan renders at once (often 5 clips); the dry run lists the rest in deferredShotIds: tell the user up front and start them after. A shot with people may get a priced end frame in the same quote; its clip starts on the next clips run. A clip takes 3 to 5 minutes: keep calling epox_wait_jobs, never restart it. Check every clip (see How to check) and re-take only the bad shots, in one call, at most 2 times each; then put the best take back, free (epox_edit_shots clipAssetId from clip.takes) or, as a last resort, shorten the shot (the cut trims the clip evenly off both ends).
+9. **Clips, each checked.** Price and start stage "clips". One start covers what the plan renders at once (often 5 clips); the dry run lists the rest in deferredShotIds: tell the user up front and start them after. A shot with people may get a priced end frame in the same quote; its clip starts on the next clips run. A clip takes 3 to 5 minutes: keep calling epox_wait_jobs, never restart it. Check every clip (see How to check) and re-take only the bad shots, in one call, at most 2 times each; then put the best take back, free (epox_edit_shots clipAssetId from clip.takes) or keep its good part: a shorter shot opened at clipStartSeconds (epox_edit_shots; free).
 10. **The cut, checked, then HD.** epox_run_film_stage stage "film" (free, no token; it mixes in the music), epox_wait_jobs, then epox_get_film: film.checks says whether the cut passed its own checks. A failed check names its fix: fix it and cut again, never hand over a failed cut. Clips below 1080p: once the user likes the cut, stage "hd" (priced) upscales the same takes, then cut again. epox_get_asset film.assetId includeDownloadUrl: true, and give the user the studioUrl to take over in the Films studio.
 
 While a stage renders, do what does not depend on it: the logo and end-card line during the frames, the music before the clips, the look at finished clips while the rest render.
@@ -95,9 +97,10 @@ The director writes these by itself; they are what a hand edit must not break. T
 
 1. Plate and frames: the product matches its photos (pattern, colour, edges) and its real size against the room; on a locked film every frame has the same floor, light and camera as the plate; no one in a frame meant to be empty; no text. Count: each product once, no stranger, nothing that could not be so. One wrong thing is a new frame. In a row, each leads to the next.
 2. Clips: clip.check in epox_get_film is the platform's own video judge; null means not judged yet, never good (notJudgedYet lists them). product_drift: the product changed size or slid, re-take. didWhatWasAsked false: it did not do what the motion asked. It rejects many good clips and passes some bad: flags say where to look; you decide.
-3. Look at each clip yourself at 4 or more frames a second: download the mp4 once (epox_get_asset includeDownloadUrl; the link lasts 15 minutes) and look for the product rolling or changing in the last seconds; people appearing, gliding or vanishing; one scene melting into another; a prop left behind; a face where none should be; extra limbs; text.
-4. At most 2 re-takes a shot. Then keep the best take (clip.takes) or shorten the shot; tell the user what is left.
-5. The cut: film.checks passed, and watch it once end to end (the opening, every join, the end card and logo, the music to its last second) before you call it done.
+3. Look at each clip yourself: epox_show_assets returns its frames as one picture, each with its second (fromSeconds and toSeconds look closer). Look for the product rolling or changing in the last seconds; people appearing, gliding or vanishing; one scene melting into another; a prop left behind; a face where none should be; extra limbs; text.
+4. At most 2 re-takes a shot. Then keep the best take (clip.takes) or its good part (clipStartSeconds); tell the user what is left.
+5. The cut: film.checks passed, and look at it end to end with epox_show_assets on film.assetId, a few seconds at a time (the opening, every join, the end card and logo, the music to its last second) before you call it done.
+6. If your app shows the pictures only to the user, say you cannot see them: never claim you looked. Show them with epox_show_assets and ask the user to check, naming what to look for; read frame.check and clip.check, and ask Epox to look for you (epox_check_asset for a still, epox_analyze_video for a clip or the cut).
 
 ## From a reference video
 

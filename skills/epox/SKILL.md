@@ -15,7 +15,12 @@ assume this one: connect and read first.
 Check whether `epox_*` tools are available (for example `epox_workspace_summary`). If they are,
 skip to section 2.
 
-If not, the user needs to connect it once. They need an Epox account at https://app.epox.ai.
+**This skill came with the Epox plugin** (ChatGPT, Codex, Claude): the server is already set up, and
+it only needs the sign-in. Ask the user to approve it: in ChatGPT, open Epox under **Plugins** and
+connect it; in Codex, `codex mcp login epox`; in Claude Code, `/mcp` → `epox` → **Authenticate**.
+Don't add the server a second time.
+
+**Otherwise** the user connects it once. They need an Epox account at https://app.epox.ai.
 There are two ways. Have the user run the commands themselves.
 
 **A. Sign in with OAuth (no API key).** A workspace owner approves the connection in the browser.
@@ -30,8 +35,9 @@ codex mcp add epox --url https://app.epox.ai/api/mcp
 codex mcp login epox
 ```
 
-Hosted clients (Claude.ai and ChatGPT custom connectors): add `https://app.epox.ai/api/mcp` as
-a custom connector with no key.
+Hosted apps: in Claude, add `https://app.epox.ai/api/mcp` as a custom connector with no key. In
+ChatGPT, add the plugin instead, which holds the skills and the server: download
+https://docs.epox.ai/plugins/epox-plugin.zip, then **Plugins** → **Add ZIP file**.
 
 The sign-in asks for read and generation access together, so one approval covers generating. If
 the owner approved read-only, the first generation call is refused with `insufficient_scope`, and
@@ -92,6 +98,7 @@ did not ask you to edit.
 | Jobs                             | `epox_list_jobs`, `epox_get_job`                                                                         |
 | Characters (models to cast)      | `epox_list_characters` (`size`: who wears it)                                                            |
 | Saved Epoxy agents               | `epox_list_agents`, `epox_get_agent`, `epox_get_agent_run` (see `epox-catalog`)                          |
+| How to make a film, step by step | `epox_get_film_playbook`, when the `epox-films` skill is not loaded                                      |
 
 - **Count with `total`.** List responses carry `total`, the number of matching rows across all pages
   (products, assets, collections, packs). "How many finished images does X have" is one

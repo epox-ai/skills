@@ -26,7 +26,7 @@ Besides product looks, the write tools can build an ad from a brief, with no pro
 | Judge a finished frame                 | `epox_check_asset` (images only, free, rate limited)                                 |
 | Score any image (realism, defects)     | `epox_analyze_image` (assetId or imageUrl; free, rate limited)                       |
 | Read a price tag or care label         | `epox_extract_product_details` (one image; free, rate limited; unread = null)        |
-| Show finished assets in chat           | `epox_show_assets` (up to 6; image previews inline, videos as links)                 |
+| Show finished assets in chat           | `epox_show_assets` (up to 6; images inline, videos as a link plus their frames)      |
 | Animate frames into clips              | `epox_start_videos` (up to 12, may spend credits) or `epox_start_video`              |
 | Judge a finished clip                  | `epox_analyze_video` (timeline, scores, timestamped flags, `usable`; free)           |
 | Wait for any of the above              | `epox_wait_jobs` (read-only)                                                         |

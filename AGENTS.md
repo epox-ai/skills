@@ -27,5 +27,6 @@ Shopify or WooCommerce. This repo holds everything an agent needs to work with i
 ## Skills
 
 Start with [`skills/epox`](skills/epox/SKILL.md); it routes to one skill per job (generate, ads, films, catalog,
-sessions, flows, automations). Install them with `npx skills add epox-ai/skills`, or the whole Claude Code
-plugin with `/plugin marketplace add epox-ai/skills`.
+sessions, flows, automations). Install them with `npx skills add epox-ai/skills`, or the whole plugin
+(skills and MCP server): `/plugin marketplace add epox-ai/skills` in Claude Code, `codex plugin marketplace add epox-ai/skills`
+in Codex, or [epox-plugin.zip](https://docs.epox.ai/plugins/epox-plugin.zip) under **Plugins** → **Add ZIP file** in ChatGPT.

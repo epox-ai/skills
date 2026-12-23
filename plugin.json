@@ -1,14 +1,32 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "epox",
-  "displayName": "Epox",
-  "version": "1.0.0",
   "description": "Epox for AI agents: connects the Epox MCP server and adds skills for product images, ads, films, Studio sessions, flows and automations, each spend priced and confirmed first.",
   "author": { "name": "Epox", "url": "https://www.epox.ai" },
   "homepage": "https://docs.epox.ai/docs/developers/mcp-setup",
   "repository": "https://github.com/epox-ai/skills",
   "license": "MIT",
-  "privacyPolicyUrl": "https://www.epox.ai/privacy",
-  "termsOfServiceUrl": "https://www.epox.ai/terms",
-  "keywords": ["epox", "ecommerce", "product-photos", "mcp", "automations"]
+  "keywords": ["epox", "ecommerce", "product-photos", "mcp", "automations"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Epox",
+        "shortDescription": "Product photos and ad films",
+        "longDescription": "Turn your store's own product photos into studio and lifestyle images, short clips and finished ad films with music and your logo. Every step that spends credits is priced and confirmed with you first.",
+        "developerName": "Epox",
+        "category": "Creativity",
+        "capabilities": ["Interactive", "Write"],
+        "websiteURL": "https://www.epox.ai",
+        "privacyPolicyURL": "https://www.epox.ai/privacy",
+        "termsOfServiceURL": "https://www.epox.ai/terms",
+        "defaultPrompt": [
+          "Make a short ad film for one of my products",
+          "Make lifestyle photos of my newest product",
+          "What is in my Epox workspace, and how many credits do I have?"
+        ],
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
 }
